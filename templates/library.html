@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Health Library — MedLex</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&family=Playfair+Display:wght@600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}" />
+</head>
+<body>
+<nav class="navbar" role="navigation" aria-label="Main navigation">
+  <div class="navbar-brand">
+    <a href="/" class="brand-link"><span class="brand-icon">🏥</span><span class="brand-name">MedLex <span class="brand-accent">AI</span></span></a>
+  </div>
+  <div class="navbar-links">
+    <a href="/" class="nav-link">Symptom Checker</a>
+    <a href="/library" class="nav-link active">Health Library</a>
+    <a href="/emergency" class="nav-link nav-emergency">🚨 Emergency</a>
+  </div>
+</nav>
+
+<main class="library-page" role="main">
+  <div class="library-header">
+    <h1>📚 Health Library</h1>
+    <p>Browse all {{ diseases|length }} diseases in our knowledge base</p>
+    <div class="library-search-wrapper">
+      <input type="search" id="library-search" class="library-search" placeholder="Search by disease name or symptom…" aria-label="Search diseases" />
+    </div>
+  </div>
+
+  <div id="disease-grid" class="disease-grid">
+    {% for d in diseases %}
+    <article class="disease-card" data-name="{{ d.name | lower }}" data-symptoms="{{ d.symptoms | join(' ') | lower }}">
+      <h2 class="disease-card-title">{{ d.name }}</h2>
+      <p class="disease-card-desc">{{ d.description }}</p>
+      {% if d.precautions %}
+      <div class="disease-card-precautions">
+        <strong>Precautions:</strong>
+        <ul>
+          {% for p in d.precautions %}{% if p and p != 'nan' %}<li>{{ p }}</li>{% endif %}{% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+      {% if d.symptoms %}
+      <div class="disease-card-symptoms">
+        {% for s in d.symptoms[:6] %}
+        <span class="chip chip-symptom">{{ s.replace('_', ' ') }}</span>
+        {% endfor %}
+        {% if d.symptoms|length > 6 %}<span class="chip chip-more">+{{ d.symptoms|length - 6 }} more</span>{% endif %}
+      </div>
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</main>
+
+<footer class="app-footer">
+  <p class="disclaimer">⚠️ This tool provides general health guidance only. Always consult a qualified doctor for medical decisions.</p>
+</footer>
+
+<script>
+  const search = document.getElementById('library-search');
+  search.addEventListener('input', () => {
+    const q = search.value.toLowerCase();
+    document.querySelectorAll('.disease-card').forEach(card => {
+      const match = card.dataset.name.includes(q) || card.dataset.symptoms.includes(q);
+      card.style.display = match ? '' : 'none';
+    });
+  });
+</script>
+</body>
+</html>

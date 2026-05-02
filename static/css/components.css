@@ -1,0 +1,149 @@
+/* ── Autocomplete dropdown ─────────────────────────────────────────────────── */
+.autocomplete-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0; right: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  z-index: 50;
+  max-height: 220px;
+  overflow-y: auto;
+}
+.autocomplete-item {
+  padding: 0.6rem 1rem;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: background var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.autocomplete-item:hover,
+.autocomplete-item.active { background: #E3F2FD; color: var(--primary); }
+.autocomplete-item::before { content: "🔍"; font-size: 0.75rem; opacity: 0.5; }
+
+/* ── Library page ──────────────────────────────────────────────────────────── */
+.library-page { padding: 2rem; max-width: 1200px; margin: 0 auto; }
+.library-header { text-align: center; margin-bottom: 2rem; }
+.library-header h1 { font-family: var(--font-display); font-size: 2rem; color: var(--primary); }
+.library-header p { color: var(--text-muted); margin-top: 0.5rem; }
+.library-search-wrapper { margin-top: 1rem; }
+.library-search {
+  width: 100%;
+  max-width: 500px;
+  padding: 0.65rem 1.1rem;
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  transition: border-color var(--transition);
+}
+.library-search:focus { border-color: var(--primary); outline: none; }
+
+.disease-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.25rem;
+}
+.disease-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+.disease-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.disease-card-title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+}
+.disease-card-desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+  margin-bottom: 0.75rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.disease-card-precautions { margin-bottom: 0.75rem; }
+.disease-card-precautions strong { font-size: 0.82rem; color: var(--text); }
+.disease-card-precautions ul { margin-top: 0.3rem; }
+.disease-card-precautions li {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  padding: 0.15rem 0;
+  padding-left: 1rem;
+  position: relative;
+}
+.disease-card-precautions li::before { content: "✓"; position: absolute; left: 0; color: var(--success); }
+.disease-card-symptoms { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+
+/* ── Emergency page ────────────────────────────────────────────────────────── */
+.emergency-page { padding: 2rem; max-width: 1100px; margin: 0 auto; }
+.emergency-header { text-align: center; margin-bottom: 2rem; }
+.emergency-header h1 { font-family: var(--font-display); font-size: 2rem; color: var(--danger); }
+.emergency-header p { color: var(--text-muted); margin-top: 0.5rem; font-size: 1rem; }
+
+.emergency-contacts-section { margin-bottom: 2.5rem; }
+.emergency-contacts-section h2 { font-size: 1.3rem; font-weight: 700; margin-bottom: 1rem; color: var(--text); }
+.contacts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  font-size: 0.9rem;
+}
+.contact-ambulance { background: #FFEBEE; border: 1px solid #FFCDD2; }
+.contact-medical   { background: #E3F2FD; border: 1px solid #BBDEFB; }
+.contact-police    { background: #E8EAF6; border: 1px solid #C5CAE9; }
+.contact-disaster  { background: #FFF8E1; border: 1px solid #FFE082; }
+.contact-icon { font-size: 1.8rem; }
+.contact-number {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--danger);
+  display: block;
+}
+
+.first-aid-section h2 { font-size: 1.3rem; font-weight: 700; margin-bottom: 1rem; }
+.first-aid-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.25rem;
+}
+.first-aid-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-sm);
+}
+.first-aid-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.75rem; color: var(--primary); }
+.first-aid-card ol { padding-left: 1.25rem; }
+.first-aid-card li { font-size: 0.88rem; color: var(--text); padding: 0.2rem 0; line-height: 1.5; }
+
+/* ── Wellness tips ─────────────────────────────────────────────────────────── */
+.wellness-tips-section { padding: 1.5rem; }
+.wellness-tips-section h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.75rem; }
+
+/* ── Responsive ────────────────────────────────────────────────────────────── */
+@media (max-width: 767px) {
+  .library-page, .emergency-page { padding: 1rem; }
+  .disease-grid, .first-aid-grid { grid-template-columns: 1fr; }
+  .contacts-grid { grid-template-columns: 1fr 1fr; }
+  .precautions-grid { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,29 @@
+[
+  {
+    "name": "All India Institute of Medical Sciences (AIIMS)",
+    "address": "Ansari Nagar East, New Delhi, Delhi 110029",
+    "distance_km": 2.1,
+    "lat": 28.5672,
+    "lng": 77.2100,
+    "directions_url": "https://www.google.com/maps/dir/?api=1&destination=28.5672,77.2100",
+    "phone": "+91-11-26588500"
+  },
+  {
+    "name": "Tata Memorial Hospital Mumbai",
+    "address": "Dr E Borges Road, Parel, Mumbai, Maharashtra 400012",
+    "distance_km": 3.4,
+    "lat": 19.0048,
+    "lng": 72.8418,
+    "directions_url": "https://www.google.com/maps/dir/?api=1&destination=19.0048,72.8418",
+    "phone": "+91-22-24177000"
+  },
+  {
+    "name": "Christian Medical College Vellore",
+    "address": "Ida Scudder Road, Vellore, Tamil Nadu 632004",
+    "distance_km": 4.8,
+    "lat": 12.9249,
+    "lng": 79.1325,
+    "directions_url": "https://www.google.com/maps/dir/?api=1&destination=12.9249,79.1325",
+    "phone": "+91-416-2281000"
+  }
+]

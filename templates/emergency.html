@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emergency Guide — MedLex</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/components.css') }}" />
+</head>
+<body>
+<nav class="navbar" role="navigation" aria-label="Main navigation">
+  <div class="navbar-brand">
+    <a href="/" class="brand-link"><span class="brand-icon">🏥</span><span class="brand-name">MedLex <span class="brand-accent">AI</span></span></a>
+  </div>
+  <div class="navbar-links">
+    <a href="/" class="nav-link">Symptom Checker</a>
+    <a href="/library" class="nav-link">Health Library</a>
+    <a href="/emergency" class="nav-link active nav-emergency">🚨 Emergency</a>
+  </div>
+</nav>
+
+<main class="emergency-page" role="main">
+  <div class="emergency-header">
+    <h1>🚨 Emergency Guide</h1>
+    <p>If you are experiencing a life-threatening emergency, call emergency services immediately.</p>
+  </div>
+
+  <!-- Emergency contacts -->
+  <section class="emergency-contacts-section" aria-label="Emergency contacts">
+    <h2>📞 Emergency Contacts (India)</h2>
+    <div class="contacts-grid">
+      <div class="contact-card contact-ambulance">
+        <span class="contact-icon">🚑</span>
+        <div><strong>Ambulance</strong><br/><a href="tel:102" class="contact-number">102</a> / <a href="tel:108" class="contact-number">108</a></div>
+      </div>
+      <div class="contact-card contact-medical">
+        <span class="contact-icon">🏥</span>
+        <div><strong>Medical Helpline</strong><br/><a href="tel:18001801104" class="contact-number">1800-180-1104</a></div>
+      </div>
+      <div class="contact-card contact-police">
+        <span class="contact-icon">👮</span>
+        <div><strong>Police</strong><br/><a href="tel:100" class="contact-number">100</a></div>
+      </div>
+      <div class="contact-card contact-disaster">
+        <span class="contact-icon">🆘</span>
+        <div><strong>Disaster Management</strong><br/><a href="tel:108" class="contact-number">108</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- First aid instructions -->
+  <section class="first-aid-section" aria-label="First aid instructions">
+    <h2>🩹 First Aid Instructions</h2>
+    <div class="first-aid-grid">
+
+      <div class="first-aid-card">
+        <h3>❤️ Heart Attack</h3>
+        <ol>
+          <li>Call 102/108 immediately</li>
+          <li>Have the person sit or lie down comfortably</li>
+          <li>Loosen tight clothing</li>
+          <li>Give aspirin (325mg) if not allergic and conscious</li>
+          <li>Begin CPR if person becomes unresponsive</li>
+        </ol>
+      </div>
+
+      <div class="first-aid-card">
+        <h3>🧠 Stroke</h3>
+        <ol>
+          <li>Call 102/108 immediately — time is critical</li>
+          <li>Note the time symptoms started</li>
+          <li>Keep person calm and still</li>
+          <li>Do NOT give food or water</li>
+          <li>Turn on side if vomiting</li>
+        </ol>
+      </div>
+
+      <div class="first-aid-card">
+        <h3>😮‍💨 Choking</h3>
+        <ol>
+          <li>Encourage coughing if person can cough</li>
+          <li>Give 5 back blows between shoulder blades</li>
+          <li>Give 5 abdominal thrusts (Heimlich maneuver)</li>
+          <li>Alternate back blows and abdominal thrusts</li>
+          <li>Call 108 if obstruction not cleared</li>
+        </ol>
+      </div>
+
+      <div class="first-aid-card">
+        <h3>🩸 Severe Bleeding</h3>
+        <ol>
+          <li>Apply firm pressure with clean cloth</li>
+          <li>Do NOT remove the cloth — add more if needed</li>
+          <li>Elevate the injured area above heart level</li>
+          <li>Call 108 for severe or uncontrolled bleeding</li>
+          <li>Keep person warm and calm</li>
+        </ol>
+      </div>
+
+      <div class="first-aid-card">
+        <h3>⚡ Seizure</h3>
+        <ol>
+          <li>Clear the area of hard/sharp objects</li>
+          <li>Cushion the person's head</li>
+          <li>Turn on their side to prevent choking</li>
+          <li>Do NOT restrain or put anything in mouth</li>
+          <li>Call 108 if seizure lasts more than 5 minutes</li>
+        </ol>
+      </div>
+
+      <div class="first-aid-card">
+        <h3>🌡️ High Fever</h3>
+        <ol>
+          <li>Give paracetamol (as per dosage instructions)</li>
+          <li>Apply cool (not cold) wet cloth to forehead</li>
+          <li>Keep the person hydrated</li>
+          <li>Remove excess clothing/blankets</li>
+          <li>Seek medical help if fever exceeds 103°F (39.4°C)</li>
+        </ol>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer class="app-footer">
+  <p class="disclaimer">⚠️ This tool provides general health guidance only. Always consult a qualified doctor for medical decisions.</p>
+</footer>
+</body>
+</html>
